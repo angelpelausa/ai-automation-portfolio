@@ -1,0 +1,43 @@
+# render.yaml — Render.com deployment configuration
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: worker          # Background worker (no HTTP port needed for Socket Mode)
+    name: slack-ops-agent
+    runtime: python
+    plan: starter          # Upgrade to standard/pro for production
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    autoDeploy: true       # Auto-deploy on git push
+
+    envVars:
+      # Set these in Render dashboard — never commit real values
+      - key: SLACK_BOT_TOKEN
+        sync: false
+      - key: SLACK_APP_TOKEN
+        sync: false
+      - key: SLACK_SIGNING_SECRET
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true    # Render generates a random value
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: REDIS_URL
+        fromService:
+          name: opsbot-redis
+          type: redis
+          property: connectionString
+      # Add all other required vars here
+
+  - type: redis
+    name: opsbot-redis
+    plan: starter
+    ipAllowList: []    # Only allow internal connections

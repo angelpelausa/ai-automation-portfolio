@@ -1,0 +1,972 @@
+{
+    "name": "Smart Inbox Cleanup",
+    "flow": [
+        {
+            "id": 1,
+            "module": "placeholder:Placeholder",
+            "filter": null,
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0
+                }
+            }
+        },
+        {
+            "id": 2,
+            "module": "airtable:ActionSearchRecords",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 8133055
+            },
+            "mapper": {
+                "base": "appxmQLIynjSS6YE0",
+                "table": "tblVcLEa5cGEIVvpf",
+                "formula": "AND(\r\n  Timestamp <= DATEADD(NOW(), -3, 'days'),\r\n  OR({AI Category} = \"Spam\", {AI Category} = \"Subscriptions\"),\r\n  {Status} = \"New\"\r\n)",
+                "maxRecords": "100",
+                "useColumnId": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "base": {
+                            "mode": "chose",
+                            "label": "AI Inbox Manager"
+                        },
+                        "sort": {
+                            "mode": "chose"
+                        },
+                        "view": {
+                            "mode": "chose"
+                        },
+                        "table": {
+                            "mode": "chose",
+                            "label": "Emails"
+                        },
+                        "fields": {
+                            "mode": "chose"
+                        },
+                        "useColumnId": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "airtable2"
+                            },
+                            "label": "AI Inbox OS"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use Column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "formula",
+                        "type": "text",
+                        "label": "Formula"
+                    },
+                    {
+                        "name": "maxRecords",
+                        "type": "integer",
+                        "label": "Limit"
+                    },
+                    {
+                        "name": "sort",
+                        "spec": [
+                            {
+                                "name": "field",
+                                "type": "select",
+                                "label": "Field",
+                                "dynamic": true,
+                                "options": []
+                            },
+                            {
+                                "name": "direction",
+                                "type": "select",
+                                "label": "Direction",
+                                "options": [
+                                    {
+                                        "label": "Descending",
+                                        "value": "desc"
+                                    },
+                                    {
+                                        "label": "Ascending",
+                                        "value": "asc"
+                                    }
+                                ]
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Sort"
+                    },
+                    {
+                        "name": "view",
+                        "type": "select",
+                        "label": "View"
+                    },
+                    {
+                        "name": "fields",
+                        "type": "select",
+                        "label": "Output Fields",
+                        "multiple": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "__IMTLENGTH__",
+                        "type": "uinteger",
+                        "label": "Total number of bundles"
+                    },
+                    {
+                        "name": "__IMTINDEX__",
+                        "type": "uinteger",
+                        "label": "Bundle order position"
+                    },
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created Time"
+                    },
+                    {
+                        "name": "Subject",
+                        "type": "text",
+                        "label": "Subject"
+                    },
+                    {
+                        "name": "Sender Email",
+                        "type": "text",
+                        "label": "Sender Email"
+                    },
+                    {
+                        "name": "Sender Name",
+                        "type": "text",
+                        "label": "Sender Name"
+                    },
+                    {
+                        "name": "Email Body",
+                        "type": "text",
+                        "label": "Email Body",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Thread ID",
+                        "type": "text",
+                        "label": "Thread ID"
+                    },
+                    {
+                        "name": "Thread Summary",
+                        "type": "text",
+                        "label": "Thread Summary",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Has Attachment",
+                        "type": "boolean",
+                        "label": "Has Attachment"
+                    },
+                    {
+                        "name": "Attachment Type",
+                        "type": "text",
+                        "label": "Attachment Type"
+                    },
+                    {
+                        "name": "Extracted Amount",
+                        "type": "number",
+                        "label": "Extracted Amount"
+                    },
+                    {
+                        "name": "AI Category",
+                        "type": "text",
+                        "label": "AI Category"
+                    },
+                    {
+                        "name": "Urgency",
+                        "type": "text",
+                        "label": "Urgency"
+                    },
+                    {
+                        "name": "Summary",
+                        "type": "text",
+                        "label": "Summary",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Reply Needed",
+                        "type": "boolean",
+                        "label": "Reply Needed"
+                    },
+                    {
+                        "name": "Draft Reply",
+                        "type": "text",
+                        "label": "Draft Reply",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Status",
+                        "type": "text",
+                        "label": "Status"
+                    },
+                    {
+                        "name": "Timestamp",
+                        "time": true,
+                        "type": "date",
+                        "label": "Timestamp"
+                    },
+                    {
+                        "name": "AI Sentiment",
+                        "type": "text",
+                        "label": "AI Sentiment"
+                    },
+                    {
+                        "name": "Contacts",
+                        "type": "text",
+                        "label": "Contacts"
+                    },
+                    {
+                        "name": "Daily Metrics",
+                        "type": "text",
+                        "label": "Daily Metrics"
+                    },
+                    {
+                        "name": "Failed Emails",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "Failed Emails"
+                    }
+                ]
+            },
+            "onerror": [
+                {
+                    "id": 12,
+                    "module": "telegram:SendReplyMessage",
+                    "version": 1,
+                    "parameters": {
+                        "__IMTCONN__": 8099159
+                    },
+                    "mapper": {
+                        "text": "⚠️ Cleanup Failed\r\n\r\nError: Could not search for old emails at 2 AM.\r\n\r\nIssue: {{2.error.message}}\r\n\nAction: Check Airtable and Make.com logs.\r\n\r\n— TashBot",
+                        "chatId": "6574576077",
+                        "parseMode": "",
+                        "replyMarkup": "",
+                        "messageThreadId": "",
+                        "replyToMessageId": "",
+                        "replyMarkupAssembleType": "reply_markup_enter"
+                    },
+                    "metadata": {
+                        "designer": {
+                            "x": 600,
+                            "y": 150
+                        },
+                        "restore": {
+                            "expect": {
+                                "parseMode": {
+                                    "label": "Empty"
+                                },
+                                "disableNotification": {
+                                    "mode": "chose"
+                                },
+                                "replyMarkupAssembleType": {
+                                    "label": "Enter the Reply Markup"
+                                }
+                            },
+                            "parameters": {
+                                "__IMTCONN__": {
+                                    "data": {
+                                        "scoped": "true",
+                                        "connection": "telegram"
+                                    },
+                                    "label": "serviceflow_telegram_integration"
+                                }
+                            }
+                        },
+                        "parameters": [
+                            {
+                                "name": "__IMTCONN__",
+                                "type": "account:telegram",
+                                "label": "Connection",
+                                "required": true
+                            }
+                        ],
+                        "expect": [
+                            {
+                                "name": "chatId",
+                                "type": "text",
+                                "label": "Chat ID",
+                                "required": true
+                            },
+                            {
+                                "name": "text",
+                                "type": "text",
+                                "label": "Text",
+                                "required": true
+                            },
+                            {
+                                "name": "messageThreadId",
+                                "type": "number",
+                                "label": "Message Thread ID"
+                            },
+                            {
+                                "name": "parseMode",
+                                "type": "select",
+                                "label": "Parse Mode",
+                                "validate": {
+                                    "enum": [
+                                        "Markdown",
+                                        "HTML"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "disableNotification",
+                                "type": "boolean",
+                                "label": "Disable Notifications"
+                            },
+                            {
+                                "name": "disableWebPagePreview",
+                                "type": "boolean",
+                                "label": "Disable Link Previews"
+                            },
+                            {
+                                "name": "replyToMessageId",
+                                "type": "number",
+                                "label": "Original Message ID"
+                            },
+                            {
+                                "name": "replyMarkupAssembleType",
+                                "type": "select",
+                                "label": "Enter/Assemble the Reply Markup Field",
+                                "validate": {
+                                    "enum": [
+                                        "reply_markup_enter",
+                                        "reply_markup_assemble"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "replyMarkup",
+                                "type": "text",
+                                "label": "Reply Markup"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "module": "google-email:deleteAnEmail",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 4375743
+            },
+            "filter": {
+                "name": "",
+                "conditions": [
+                    [
+                        {
+                            "a": "{{2.id}}",
+                            "b": "0",
+                            "o": "number:greater"
+                        }
+                    ]
+                ]
+            },
+            "mapper": {
+                "messageId": "{{ifempty(2.id; \"skip\")}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": -150
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-email"
+                            },
+                            "label": "My Gmail connection (angel.pelausa@gmail.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-email",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "messageId",
+                        "type": "text",
+                        "label": "Message ID",
+                        "required": true
+                    }
+                ]
+            },
+            "onerror": [
+                {
+                    "id": 13,
+                    "module": "telegram:SendReplyMessage",
+                    "version": 1,
+                    "parameters": {
+                        "__IMTCONN__": 8099159
+                    },
+                    "mapper": {
+                        "text": "⚠️ Email Deletion Failed\r\n\r\nError: Could not delete old emails.\r\n\r\nIssue: {{6.error.message}}\n\r\nAction: Check Gmail and Make.com logs.\r\n\r\n— TashBot",
+                        "chatId": "6574576077",
+                        "parseMode": "",
+                        "replyMarkup": "",
+                        "messageThreadId": "",
+                        "replyToMessageId": "",
+                        "replyMarkupAssembleType": "reply_markup_enter"
+                    },
+                    "metadata": {
+                        "designer": {
+                            "x": 900,
+                            "y": 0
+                        },
+                        "restore": {
+                            "expect": {
+                                "parseMode": {
+                                    "label": "Empty"
+                                },
+                                "disableNotification": {
+                                    "mode": "chose"
+                                },
+                                "replyMarkupAssembleType": {
+                                    "label": "Enter the Reply Markup"
+                                }
+                            },
+                            "parameters": {
+                                "__IMTCONN__": {
+                                    "data": {
+                                        "scoped": "true",
+                                        "connection": "telegram"
+                                    },
+                                    "label": "serviceflow_telegram_integration"
+                                }
+                            }
+                        },
+                        "parameters": [
+                            {
+                                "name": "__IMTCONN__",
+                                "type": "account:telegram",
+                                "label": "Connection",
+                                "required": true
+                            }
+                        ],
+                        "expect": [
+                            {
+                                "name": "chatId",
+                                "type": "text",
+                                "label": "Chat ID",
+                                "required": true
+                            },
+                            {
+                                "name": "text",
+                                "type": "text",
+                                "label": "Text",
+                                "required": true
+                            },
+                            {
+                                "name": "messageThreadId",
+                                "type": "number",
+                                "label": "Message Thread ID"
+                            },
+                            {
+                                "name": "parseMode",
+                                "type": "select",
+                                "label": "Parse Mode",
+                                "validate": {
+                                    "enum": [
+                                        "Markdown",
+                                        "HTML"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "disableNotification",
+                                "type": "boolean",
+                                "label": "Disable Notifications"
+                            },
+                            {
+                                "name": "disableWebPagePreview",
+                                "type": "boolean",
+                                "label": "Disable Link Previews"
+                            },
+                            {
+                                "name": "replyToMessageId",
+                                "type": "number",
+                                "label": "Original Message ID"
+                            },
+                            {
+                                "name": "replyMarkupAssembleType",
+                                "type": "select",
+                                "label": "Enter/Assemble the Reply Markup Field",
+                                "validate": {
+                                    "enum": [
+                                        "reply_markup_enter",
+                                        "reply_markup_assemble"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "replyMarkup",
+                                "type": "text",
+                                "label": "Reply Markup"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "module": "airtable:ActionCreateRecord",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 8133055
+            },
+            "mapper": {
+                "base": "appxmQLIynjSS6YE0",
+                "table": "tblOZhUH4E1gSnA2w",
+                "record": {
+                    "fldM0TGaU4LB0oU1M": "{{addDays(now; -1)}}",
+                    "fldME1SrhzH2dQgA2": "{{2.__IMTLENGTH__}}"
+                },
+                "typecast": false,
+                "useColumnId": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": -300
+                },
+                "restore": {
+                    "expect": {
+                        "base": {
+                            "label": "AI Inbox Manager"
+                        },
+                        "table": {
+                            "label": "Daily Metrics",
+                            "nested": [
+                                {
+                                    "name": "record",
+                                    "spec": [
+                                        {
+                                            "name": "fldOI3mUYbweChRDZ",
+                                            "type": "number",
+                                            "label": "Total Emails"
+                                        },
+                                        {
+                                            "name": "fldaZ0xkyqkegaT3X",
+                                            "type": "number",
+                                            "label": "Leads Count"
+                                        },
+                                        {
+                                            "name": "fldj6SnLxMoIkBZPM",
+                                            "type": "number",
+                                            "label": "Needs Action Count"
+                                        },
+                                        {
+                                            "name": "fld8yKFg3BpujEsHi",
+                                            "type": "number",
+                                            "label": "Follow-ups Count"
+                                        },
+                                        {
+                                            "name": "fldtsPrFENwTc2s4w",
+                                            "type": "number",
+                                            "label": "Awaiting Response Count"
+                                        },
+                                        {
+                                            "name": "fldMwbuMdwGw6LpRc",
+                                            "type": "number",
+                                            "label": "Attachments Processed"
+                                        },
+                                        {
+                                            "name": "fldalebMtQF5UWdU5",
+                                            "type": "number",
+                                            "label": "Threads Active"
+                                        },
+                                        {
+                                            "name": "fldME1SrhzH2dQgA2",
+                                            "type": "number",
+                                            "label": "Emails Cleaned"
+                                        },
+                                        {
+                                            "name": "fldfU43wLZS33YEaa",
+                                            "type": "number",
+                                            "label": "Contacts Flagged for Outreach"
+                                        },
+                                        {
+                                            "name": "fldM0TGaU4LB0oU1M",
+                                            "time": false,
+                                            "type": "date",
+                                            "label": "Date"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Record"
+                                }
+                            ]
+                        },
+                        "typecast": {
+                            "mode": "chose"
+                        },
+                        "useColumnId": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "airtable2"
+                            },
+                            "label": "AI Inbox OS"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "typecast",
+                        "type": "boolean",
+                        "label": "Smart links",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use Column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "record",
+                        "spec": [
+                            {
+                                "name": "fldOI3mUYbweChRDZ",
+                                "type": "number",
+                                "label": "Total Emails"
+                            },
+                            {
+                                "name": "fldaZ0xkyqkegaT3X",
+                                "type": "number",
+                                "label": "Leads Count"
+                            },
+                            {
+                                "name": "fldj6SnLxMoIkBZPM",
+                                "type": "number",
+                                "label": "Needs Action Count"
+                            },
+                            {
+                                "name": "fld8yKFg3BpujEsHi",
+                                "type": "number",
+                                "label": "Follow-ups Count"
+                            },
+                            {
+                                "name": "fldtsPrFENwTc2s4w",
+                                "type": "number",
+                                "label": "Awaiting Response Count"
+                            },
+                            {
+                                "name": "fldMwbuMdwGw6LpRc",
+                                "type": "number",
+                                "label": "Attachments Processed"
+                            },
+                            {
+                                "name": "fldalebMtQF5UWdU5",
+                                "type": "number",
+                                "label": "Threads Active"
+                            },
+                            {
+                                "name": "fldME1SrhzH2dQgA2",
+                                "type": "number",
+                                "label": "Emails Cleaned"
+                            },
+                            {
+                                "name": "fldfU43wLZS33YEaa",
+                                "type": "number",
+                                "label": "Contacts Flagged for Outreach"
+                            },
+                            {
+                                "name": "fldM0TGaU4LB0oU1M",
+                                "time": false,
+                                "type": "date",
+                                "label": "Date"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Record"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created Time"
+                    },
+                    {
+                        "name": "Id",
+                        "type": "number",
+                        "label": "Id"
+                    },
+                    {
+                        "name": "Total Emails",
+                        "type": "number",
+                        "label": "Total Emails"
+                    },
+                    {
+                        "name": "Leads Count",
+                        "type": "number",
+                        "label": "Leads Count"
+                    },
+                    {
+                        "name": "Needs Action Count",
+                        "type": "number",
+                        "label": "Needs Action Count"
+                    },
+                    {
+                        "name": "Follow-ups Count",
+                        "type": "number",
+                        "label": "Follow-ups Count"
+                    },
+                    {
+                        "name": "Awaiting Response Count",
+                        "type": "number",
+                        "label": "Awaiting Response Count"
+                    },
+                    {
+                        "name": "Attachments Processed",
+                        "type": "number",
+                        "label": "Attachments Processed"
+                    },
+                    {
+                        "name": "Threads Active",
+                        "type": "number",
+                        "label": "Threads Active"
+                    },
+                    {
+                        "name": "Emails Cleaned",
+                        "type": "number",
+                        "label": "Emails Cleaned"
+                    },
+                    {
+                        "name": "Contacts Flagged for Outreach",
+                        "type": "number",
+                        "label": "Contacts Flagged for Outreach"
+                    },
+                    {
+                        "name": "Date",
+                        "time": false,
+                        "type": "date",
+                        "label": "Date"
+                    }
+                ]
+            },
+            "onerror": [
+                {
+                    "id": 11,
+                    "module": "telegram:SendReplyMessage",
+                    "version": 1,
+                    "parameters": {
+                        "__IMTCONN__": 8099159
+                    },
+                    "mapper": {
+                        "text": "⚠️ Cleanup Data Not Saved\r\n\r\nError: Could not record cleanup metrics.\r\n\r\nIssue: {{8.error.message}}\n\r\nAction: Cleanup still occurred but data not logged.\r\n\r\n— TashBot",
+                        "chatId": "6574576077",
+                        "parseMode": "",
+                        "replyMarkup": "",
+                        "messageThreadId": "",
+                        "replyToMessageId": "",
+                        "replyMarkupAssembleType": "reply_markup_enter"
+                    },
+                    "metadata": {
+                        "designer": {
+                            "x": 1193,
+                            "y": -149
+                        },
+                        "restore": {
+                            "expect": {
+                                "parseMode": {
+                                    "label": "Empty"
+                                },
+                                "disableNotification": {
+                                    "mode": "chose"
+                                },
+                                "replyMarkupAssembleType": {
+                                    "label": "Enter the Reply Markup"
+                                }
+                            },
+                            "parameters": {
+                                "__IMTCONN__": {
+                                    "data": {
+                                        "scoped": "true",
+                                        "connection": "telegram"
+                                    },
+                                    "label": "serviceflow_telegram_integration"
+                                }
+                            }
+                        },
+                        "parameters": [
+                            {
+                                "name": "__IMTCONN__",
+                                "type": "account:telegram",
+                                "label": "Connection",
+                                "required": true
+                            }
+                        ],
+                        "expect": [
+                            {
+                                "name": "chatId",
+                                "type": "text",
+                                "label": "Chat ID",
+                                "required": true
+                            },
+                            {
+                                "name": "text",
+                                "type": "text",
+                                "label": "Text",
+                                "required": true
+                            },
+                            {
+                                "name": "messageThreadId",
+                                "type": "number",
+                                "label": "Message Thread ID"
+                            },
+                            {
+                                "name": "parseMode",
+                                "type": "select",
+                                "label": "Parse Mode",
+                                "validate": {
+                                    "enum": [
+                                        "Markdown",
+                                        "HTML"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "disableNotification",
+                                "type": "boolean",
+                                "label": "Disable Notifications"
+                            },
+                            {
+                                "name": "disableWebPagePreview",
+                                "type": "boolean",
+                                "label": "Disable Link Previews"
+                            },
+                            {
+                                "name": "replyToMessageId",
+                                "type": "number",
+                                "label": "Original Message ID"
+                            },
+                            {
+                                "name": "replyMarkupAssembleType",
+                                "type": "select",
+                                "label": "Enter/Assemble the Reply Markup Field",
+                                "validate": {
+                                    "enum": [
+                                        "reply_markup_enter",
+                                        "reply_markup_assemble"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "replyMarkup",
+                                "type": "text",
+                                "label": "Reply Markup"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}

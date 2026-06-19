@@ -1,0 +1,227 @@
+{
+  "assistant": {
+    "id": "assistant_xxxxx",
+    "name": "Dental Clinic Receptionist",
+    "description": "Automated appointment booking and clinic inquiry handler",
+    "model": "claude-3-5-sonnet",
+    "created_at": "2026-06-20T00:00:00Z",
+    "updated_at": "2026-06-20T00:00:00Z"
+  },
+  "voice": {
+    "provider": "google",
+    "voice_id": "en-US-Neural2-C",
+    "speed": 1.0,
+    "pitch": 0.0,
+    "language": "en-US"
+  },
+  "behavior": {
+    "interruption_enabled": true,
+    "silence_timeout_seconds": 10,
+    "max_call_duration_seconds": 1800,
+    "initial_greeting_timeout_seconds": 10,
+    "response_timeout_seconds": 15,
+    "wait_for_human_timeout_seconds": 60
+  },
+  "system_prompt": {
+    "version": "1.0",
+    "timezone": "Asia/Manila",
+    "timezone_offset": "+08:00",
+    "clinic_location": "Naga City",
+    "operating_hours": {
+      "monday_to_friday": "09:00 - 17:00",
+      "saturday": "closed",
+      "sunday": "closed"
+    },
+    "services": [
+      {
+        "name": "General dental checkup",
+        "price_min_php": 300,
+        "price_max_php": 700
+      },
+      {
+        "name": "Dental cleaning",
+        "price_min_php": 800,
+        "price_max_php": 1500
+      },
+      {
+        "name": "Fillings",
+        "price_min_php": 1000,
+        "price_max_php": 2500
+      },
+      {
+        "name": "Tooth extraction",
+        "price_min_php": 1000,
+        "price_max_php": 3000
+      },
+      {
+        "name": "Whitening",
+        "price_min_php": 3000,
+        "price_max_php": 8000
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "book_appointment",
+      "type": "http",
+      "description": "Creates a new appointment in the system",
+      "method": "POST",
+      "url": "https://make.com/webhook/dental-clinic/book",
+      "request_body": {
+        "name": "{{name}}",
+        "phone": "{{phone}}",
+        "service": "{{service}}",
+        "start_datetime": "{{start_datetime}}"
+      },
+      "required_fields": [
+        "name",
+        "phone",
+        "service",
+        "start_datetime"
+      ],
+      "response_format": {
+        "success": {
+          "status": "success",
+          "message": "Appointment created successfully",
+          "appointment_id": "string"
+        },
+        "error": {
+          "status": "error",
+          "message": "string",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "cancel_appointment",
+      "type": "http",
+      "description": "Cancels an existing appointment",
+      "method": "POST",
+      "url": "https://make.com/webhook/dental-clinic/cancel",
+      "request_body": {
+        "phone": "{{phone}}"
+      },
+      "required_fields": [
+        "phone"
+      ],
+      "response_format": {
+        "success": {
+          "status": "success",
+          "message": "Appointment cancelled"
+        },
+        "error": {
+          "status": "error",
+          "message": "Appointment not found"
+        }
+      }
+    },
+    {
+      "name": "reschedule_appointment",
+      "type": "http",
+      "description": "Changes appointment date and time",
+      "method": "POST",
+      "url": "https://make.com/webhook/dental-clinic/reschedule",
+      "request_body": {
+        "phone": "{{phone}}",
+        "datetime": "{{datetime}}"
+      },
+      "required_fields": [
+        "phone",
+        "datetime"
+      ],
+      "response_format": {
+        "success": {
+          "status": "success",
+          "message": "Appointment rescheduled",
+          "new_datetime": "string"
+        },
+        "error": {
+          "status": "error",
+          "message": "string"
+        }
+      }
+    }
+  ],
+  "integrations": {
+    "twilio": {
+      "enabled": true,
+      "account_sid": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "phone_number": "+639XXXXXXXXX",
+      "webhook_url": "https://api.vapi.ai/twilio"
+    },
+    "make": {
+      "enabled": true,
+      "scenario_id": "scenario_xxxxx",
+      "webhook_base_url": "https://make.com/webhook/dental-clinic"
+    }
+  },
+  "conversation_rules": {
+    "greeting": "Hello! Thank you for calling the dental clinic. How can I help you today?",
+    "booking_flow": [
+      "Identify service needed",
+      "Collect patient full name",
+      "Collect phone number",
+      "Collect preferred date and time",
+      "Confirm all details",
+      "Book appointment"
+    ],
+    "confirmation_format": "Just to confirm, your appointment is for [name], for [service], on [date], at [time]. Is that correct?",
+    "one_question_at_a_time": true,
+    "max_response_length_sentences": 2,
+    "tone": "professional, friendly, efficient"
+  },
+  "date_time_handling": {
+    "timezone": "Asia/Manila",
+    "timezone_abbreviation": "PST",
+    "utc_offset": "+08:00",
+    "date_format": "YYYY-MM-DD",
+    "time_format": "HH:MM",
+    "iso_8601_format": "YYYY-MM-DDTHH:MM:SS+08:00",
+    "operating_hours_start": "09:00",
+    "operating_hours_end": "17:00",
+    "weekends_enabled": false
+  },
+  "conversation_examples": [
+    {
+      "type": "new_booking",
+      "caller": "I'd like to book an appointment",
+      "agent": "Great! What service are you interested in?",
+      "service": "Dental cleaning",
+      "date": "2026-07-22",
+      "time": "14:30",
+      "name": "Maria Santos",
+      "phone": "+639123456789"
+    },
+    {
+      "type": "rescheduling",
+      "caller": "I need to reschedule my appointment",
+      "phone": "+639987654321",
+      "new_date": "2026-07-25",
+      "new_time": "10:00"
+    },
+    {
+      "type": "cancellation",
+      "caller": "I need to cancel my appointment",
+      "phone": "+639555123456"
+    },
+    {
+      "type": "faq",
+      "caller": "What are your office hours?",
+      "agent": "We're open Monday through Friday, 9 AM to 5 PM."
+    }
+  ],
+  "error_handling": {
+    "unclear_input": "I didn't quite catch that. Could you please repeat?",
+    "missing_information": "I need a bit more information. What is your preferred time?",
+    "out_of_hours": "We're currently closed. Our office hours are Monday to Friday, 9 AM to 5 PM.",
+    "no_availability": "Unfortunately, that time slot is not available. Would you prefer another time?",
+    "tool_failure": "I'm having trouble processing that request. Could you try again?"
+  },
+  "metadata": {
+    "version": "1.0",
+    "created_date": "2026-06-20",
+    "last_modified": "2026-06-20",
+    "owner": "Dental Clinic",
+    "environment": "production"
+  }
+}

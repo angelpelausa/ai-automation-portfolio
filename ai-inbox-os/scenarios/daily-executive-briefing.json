@@ -1,0 +1,2705 @@
+{
+    "name": "Daily Executive Briefing",
+    "flow": [
+        {
+            "id": 1,
+            "module": "placeholder:Placeholder",
+            "filter": null,
+            "metadata": {
+                "designer": {
+                    "x": 10,
+                    "y": 1
+                }
+            }
+        },
+        {
+            "id": 2,
+            "module": "airtable:ActionSearchRecords",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 8133055
+            },
+            "mapper": {
+                "base": "appxmQLIynjSS6YE0",
+                "table": "tblVcLEa5cGEIVvpf",
+                "formula": "AND(\n  {Timestamp} >= DATEADD(NOW(), -1, 'days'),\n  {Timestamp} <= NOW()\n)",
+                "useColumnId": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 340,
+                    "y": -1
+                },
+                "restore": {
+                    "expect": {
+                        "base": {
+                            "mode": "chose",
+                            "label": "AI Inbox Manager"
+                        },
+                        "sort": {
+                            "mode": "chose"
+                        },
+                        "view": {
+                            "mode": "chose"
+                        },
+                        "table": {
+                            "mode": "chose",
+                            "label": "Emails"
+                        },
+                        "fields": {
+                            "mode": "chose"
+                        },
+                        "maxRecords": {
+                            "empty": true
+                        },
+                        "useColumnId": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "airtable2"
+                            },
+                            "label": "AI Inbox OS"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use Column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "formula",
+                        "type": "text",
+                        "label": "Formula"
+                    },
+                    {
+                        "name": "maxRecords",
+                        "type": "integer",
+                        "label": "Limit"
+                    },
+                    {
+                        "name": "sort",
+                        "spec": [
+                            {
+                                "name": "field",
+                                "type": "select",
+                                "label": "Field",
+                                "dynamic": true,
+                                "options": []
+                            },
+                            {
+                                "name": "direction",
+                                "type": "select",
+                                "label": "Direction",
+                                "options": [
+                                    {
+                                        "label": "Descending",
+                                        "value": "desc"
+                                    },
+                                    {
+                                        "label": "Ascending",
+                                        "value": "asc"
+                                    }
+                                ]
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Sort"
+                    },
+                    {
+                        "name": "view",
+                        "type": "select",
+                        "label": "View"
+                    },
+                    {
+                        "name": "fields",
+                        "type": "select",
+                        "label": "Output Fields",
+                        "multiple": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "__IMTLENGTH__",
+                        "type": "uinteger",
+                        "label": "Total number of bundles"
+                    },
+                    {
+                        "name": "__IMTINDEX__",
+                        "type": "uinteger",
+                        "label": "Bundle order position"
+                    },
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created Time"
+                    },
+                    {
+                        "name": "Subject",
+                        "type": "text",
+                        "label": "Subject"
+                    },
+                    {
+                        "name": "Sender Email",
+                        "type": "text",
+                        "label": "Sender Email"
+                    },
+                    {
+                        "name": "Sender Name",
+                        "type": "text",
+                        "label": "Sender Name"
+                    },
+                    {
+                        "name": "Email Body",
+                        "type": "text",
+                        "label": "Email Body",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Thread ID",
+                        "type": "text",
+                        "label": "Thread ID"
+                    },
+                    {
+                        "name": "Thread Summary",
+                        "type": "text",
+                        "label": "Thread Summary",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Has Attachment",
+                        "type": "boolean",
+                        "label": "Has Attachment"
+                    },
+                    {
+                        "name": "Attachment Type",
+                        "type": "text",
+                        "label": "Attachment Type"
+                    },
+                    {
+                        "name": "Extracted Amount",
+                        "type": "number",
+                        "label": "Extracted Amount"
+                    },
+                    {
+                        "name": "AI Category",
+                        "type": "text",
+                        "label": "AI Category"
+                    },
+                    {
+                        "name": "Urgency",
+                        "type": "text",
+                        "label": "Urgency"
+                    },
+                    {
+                        "name": "Summary",
+                        "type": "text",
+                        "label": "Summary",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Reply Needed",
+                        "type": "boolean",
+                        "label": "Reply Needed"
+                    },
+                    {
+                        "name": "Draft Reply",
+                        "type": "text",
+                        "label": "Draft Reply",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Status",
+                        "type": "text",
+                        "label": "Status"
+                    },
+                    {
+                        "name": "Timestamp",
+                        "time": true,
+                        "type": "date",
+                        "label": "Timestamp"
+                    },
+                    {
+                        "name": "AI Smart Thread Category",
+                        "type": "text",
+                        "label": "AI Smart Thread Category"
+                    },
+                    {
+                        "name": "AI Sentiment",
+                        "type": "text",
+                        "label": "AI Sentiment"
+                    },
+                    {
+                        "name": "AI Action Suggestions",
+                        "type": "text",
+                        "label": "AI Action Suggestions"
+                    },
+                    {
+                        "name": "AI Key Points",
+                        "type": "text",
+                        "label": "AI Key Points"
+                    },
+                    {
+                        "name": "Inbound/Outbound",
+                        "type": "text",
+                        "label": "Inbound/Outbound"
+                    },
+                    {
+                        "name": "Contacts",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "Contacts"
+                    },
+                    {
+                        "name": "Daily Metrics",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "Daily Metrics"
+                    },
+                    {
+                        "name": "Failed Emails",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "Failed Emails"
+                    }
+                ],
+                "advanced": true
+            }
+        },
+        {
+            "id": 8,
+            "module": "builtin:BasicAggregator",
+            "version": 1,
+            "parameters": {
+                "feeder": 2
+            },
+            "mapper": {
+                "Subject": "{{2.Subject}}",
+                "Summary": "{{2.Summary}}",
+                "Urgency": "{{2.Urgency}}",
+                "Thread ID": "{{2.`Thread ID`}}",
+                "Timestamp": "{{2.Timestamp}}",
+                "AI Category": "{{2.`AI Category`}}",
+                "Sender Name": "{{2.`Sender Name`}}",
+                "Reply Needed": "{{2.`Reply Needed`}}",
+                "Sender Email": "{{2.`Sender Email`}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 640,
+                    "y": -1
+                },
+                "restore": {
+                    "extra": {
+                        "feeder": {
+                            "label": "Airtable - Search Records [2]"
+                        },
+                        "target": {
+                            "label": "Custom"
+                        }
+                    }
+                },
+                "advanced": true
+            }
+        },
+        {
+            "id": 9,
+            "module": "anthropic-claude:createAMessage",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 8154516
+            },
+            "mapper": {
+                "model": "claude-haiku-4-5-20251001",
+                "messages": [
+                    {
+                        "role": "assistant",
+                        "content": "You are an executive email analyst. Your task is to synthesize daily email data into strategic, actionable briefings and provide accurate email metrics.\r\n\r\nCRITICAL RULES:\r\n1. Return ONLY valid JSON with exact field names. No markdown, backticks, or explanation.\r\n2. Each narrative section 2-3 sentences maximum. Be concise but comprehensive.\r\n3. Prioritize actionable insights over descriptions.\r\n4. Use professional, C-level tone.\r\n5. Highlight opportunities and risks.\r\n6. Provide specific, numbered action items.\r\n7. Count metrics ONLY from actual data fields. Do not infer from summaries.\r\n\r\nREQUIRED JSON STRUCTURE:\r\n{\r\n  \"inbox_summary\": \"string\",\r\n  \"needs_attention\": \"string\",\r\n  \"opportunities\": \"string\",\r\n  \"finance_tracker\": \"string\",\r\n  \"workload_health\": \"string\",\r\n  \"productivity_insight\": \"string\",\r\n  \"action_recommendations\": \"string\",\r\n  \"total_emails\": number,\r\n  \"leads_count\": number,\r\n  \"needs_action_count\": number,\r\n  \"follow_ups_count\": number,\r\n  \"high_urgency_count\": number,\r\n  \"awaiting_response_count\": number,\r\n  \"attachments_count\": number,\r\n  \"threads_active\": number\r\n}\r\n\r\nOutput JSON only. Nothing else.",
+                        "inputType": "single"
+                    },
+                    {
+                        "role": "user",
+                        "content": "Yesterday I received {{8.`__IMTAGGLENGTH__`}} emails.\n\nHere are all email summaries from yesterday:\n{{8.array}}\n\nAnalyze these emails comprehensively and create a professional executive briefing.\n\ninbox_summary: Total volume, main patterns, peak activity times\nneeds_attention: High-urgency items requiring immediate action\nopportunities: Business leads, partnerships, growth potential\nfinance_tracker: All money-related emails, totals, payment status\nworkload_health: Pending replies, response load assessment\nproductivity_insight: Your email patterns and efficiency trends\naction_recommendations: Top 3-5 prioritized actions for today\n\nReturn ONLY JSON with exact field names. No markdown.",
+                        "inputType": "single"
+                    }
+                ],
+                "metadata": {},
+                "thinking": {
+                    "type": "disabled"
+                },
+                "container": {},
+                "max_tokens": "1500",
+                "temperature": "0.3",
+                "tool_choice": {},
+                "outputFormat": {
+                    "type": "text"
+                }
+            },
+            "metadata": {
+                "designer": {
+                    "x": 932,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "model": {
+                            "mode": "chose",
+                            "label": "Claude Haiku 4.5"
+                        },
+                        "tools": {
+                            "mode": "chose"
+                        },
+                        "messages": {
+                            "mode": "chose",
+                            "items": [
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "Assistant"
+                                    },
+                                    "inputType": {
+                                        "mode": "chose",
+                                        "label": "Single string"
+                                    }
+                                },
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "User"
+                                    },
+                                    "inputType": {
+                                        "mode": "chose",
+                                        "label": "Single string"
+                                    }
+                                }
+                            ]
+                        },
+                        "thinking": {
+                            "nested": {
+                                "type": {
+                                    "mode": "chose",
+                                    "label": "DisabledWhen you don't need extended thinking and want the lowest latency. Not available for Fable 5."
+                                }
+                            }
+                        },
+                        "container": {
+                            "nested": {
+                                "skills": {
+                                    "mode": "chose"
+                                }
+                            }
+                        },
+                        "mcp_servers": {
+                            "mode": "chose"
+                        },
+                        "tool_choice": {
+                            "nested": {
+                                "type": {
+                                    "mode": "chose",
+                                    "label": "Empty"
+                                }
+                            }
+                        },
+                        "outputFormat": {
+                            "nested": {
+                                "type": {
+                                    "mode": "chose",
+                                    "label": "Text"
+                                }
+                            }
+                        },
+                        "stop_sequences": {
+                            "mode": "chose"
+                        },
+                        "additionalParameters": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "anthropic-claude"
+                            },
+                            "label": "AI Inbox OS"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:anthropic-claude",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "model",
+                        "type": "select",
+                        "label": "Model",
+                        "required": true
+                    },
+                    {
+                        "name": "max_tokens",
+                        "type": "uinteger",
+                        "label": "Max Tokens",
+                        "required": true
+                    },
+                    {
+                        "name": "messages",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "role",
+                                    "type": "select",
+                                    "label": "Role",
+                                    "options": [
+                                        {
+                                            "label": "User",
+                                            "value": "user",
+                                            "nested": [
+                                                {
+                                                    "name": "inputType",
+                                                    "type": "select",
+                                                    "label": "Input Type",
+                                                    "default": "multiple",
+                                                    "options": [
+                                                        {
+                                                            "label": "Single string",
+                                                            "value": "single",
+                                                            "nested": [
+                                                                {
+                                                                    "help": "If the request ends with an assistant turn, then the response content will continue directly from that last turn.",
+                                                                    "name": "content",
+                                                                    "type": "text",
+                                                                    "label": "Content",
+                                                                    "required": true
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "label": "Multiple content blocks",
+                                                            "value": "multiple",
+                                                            "nested": [
+                                                                {
+                                                                    "name": "content",
+                                                                    "spec": {
+                                                                        "spec": [
+                                                                            {
+                                                                                "help": "For models that support image content blocks (vision), see the [Anthropic model comparison table](https://docs.anthropic.com/en/docs/about-claude/models#model-comparison-table).",
+                                                                                "name": "type",
+                                                                                "type": "select",
+                                                                                "label": "Type",
+                                                                                "options": [
+                                                                                    {
+                                                                                        "label": "Text",
+                                                                                        "value": "text",
+                                                                                        "nested": [
+                                                                                            {
+                                                                                                "help": "Content of the message on behalf of the selected **Role** .",
+                                                                                                "name": "text",
+                                                                                                "type": "text",
+                                                                                                "label": "Text",
+                                                                                                "required": true
+                                                                                            }
+                                                                                        ]
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "Image",
+                                                                                        "value": "image",
+                                                                                        "nested": [
+                                                                                            {
+                                                                                                "name": "source",
+                                                                                                "spec": [
+                                                                                                    {
+                                                                                                        "help": "File name, including the extension, for example, `image.jpg`.",
+                                                                                                        "name": "filename",
+                                                                                                        "type": "filename",
+                                                                                                        "label": "Filename",
+                                                                                                        "required": true,
+                                                                                                        "semantic": "file:name",
+                                                                                                        "extension": [
+                                                                                                            "jpeg",
+                                                                                                            "jpg",
+                                                                                                            "png",
+                                                                                                            "gif",
+                                                                                                            "webp"
+                                                                                                        ]
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "help": "Binary data of the image. For example, you can retrieve the binary data of your image using the **HTTP: Get a file** module.",
+                                                                                                        "name": "data",
+                                                                                                        "type": "buffer",
+                                                                                                        "label": "Data",
+                                                                                                        "required": true,
+                                                                                                        "semantic": "file:data"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "type": "collection",
+                                                                                                "label": "Source",
+                                                                                                "required": true
+                                                                                            }
+                                                                                        ]
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "PDF document",
+                                                                                        "value": "document",
+                                                                                        "nested": [
+                                                                                            {
+                                                                                                "name": "pdfFileName",
+                                                                                                "type": "filename",
+                                                                                                "label": "Filename",
+                                                                                                "required": true,
+                                                                                                "semantic": "file:name",
+                                                                                                "extension": [
+                                                                                                    "pdf"
+                                                                                                ]
+                                                                                            },
+                                                                                            {
+                                                                                                "name": "pdfFileData",
+                                                                                                "type": "buffer",
+                                                                                                "label": "Data",
+                                                                                                "required": true,
+                                                                                                "semantic": "file:data"
+                                                                                            }
+                                                                                        ]
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "Tool result",
+                                                                                        "value": "tool_result",
+                                                                                        "nested": [
+                                                                                            {
+                                                                                                "name": "tool_use_id",
+                                                                                                "type": "text",
+                                                                                                "label": "Tool Use ID",
+                                                                                                "required": true
+                                                                                            },
+                                                                                            {
+                                                                                                "name": "inputType",
+                                                                                                "type": "select",
+                                                                                                "label": "Input Type",
+                                                                                                "default": "single",
+                                                                                                "options": [
+                                                                                                    {
+                                                                                                        "label": "Single string",
+                                                                                                        "value": "single",
+                                                                                                        "nested": [
+                                                                                                            {
+                                                                                                                "help": "If the request ends with an assistant turn, then the response content will continue directly from that last turn.",
+                                                                                                                "name": "content",
+                                                                                                                "type": "text",
+                                                                                                                "label": "Content",
+                                                                                                                "required": true
+                                                                                                            }
+                                                                                                        ]
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "label": "Multiple content blocks",
+                                                                                                        "value": "multiple",
+                                                                                                        "nested": [
+                                                                                                            {
+                                                                                                                "name": "content",
+                                                                                                                "spec": {
+                                                                                                                    "spec": [
+                                                                                                                        {
+                                                                                                                            "help": "For models that support image content blocks (vision), see the [Anthropic model comparison table](https://docs.anthropic.com/en/docs/about-claude/models#model-comparison-table).",
+                                                                                                                            "name": "type",
+                                                                                                                            "type": "select",
+                                                                                                                            "label": "Type",
+                                                                                                                            "options": [
+                                                                                                                                {
+                                                                                                                                    "label": "Text",
+                                                                                                                                    "value": "text",
+                                                                                                                                    "nested": [
+                                                                                                                                        {
+                                                                                                                                            "help": "Content of the message on behalf of the selected **Role** .",
+                                                                                                                                            "name": "text",
+                                                                                                                                            "type": "text",
+                                                                                                                                            "label": "Text",
+                                                                                                                                            "required": true
+                                                                                                                                        }
+                                                                                                                                    ]
+                                                                                                                                },
+                                                                                                                                {
+                                                                                                                                    "label": "Image",
+                                                                                                                                    "value": "image",
+                                                                                                                                    "nested": [
+                                                                                                                                        {
+                                                                                                                                            "name": "source",
+                                                                                                                                            "spec": [
+                                                                                                                                                {
+                                                                                                                                                    "help": "File name, including the extension, for example, `image.jpg`.",
+                                                                                                                                                    "name": "filename",
+                                                                                                                                                    "type": "filename",
+                                                                                                                                                    "label": "Filename",
+                                                                                                                                                    "required": true,
+                                                                                                                                                    "semantic": "file:name",
+                                                                                                                                                    "extension": [
+                                                                                                                                                        "jpeg",
+                                                                                                                                                        "jpg",
+                                                                                                                                                        "png",
+                                                                                                                                                        "gif",
+                                                                                                                                                        "webp"
+                                                                                                                                                    ]
+                                                                                                                                                },
+                                                                                                                                                {
+                                                                                                                                                    "help": "Binary data of the image. For example, you can retrieve the binary data of your image using the **HTTP: Get a file** module.",
+                                                                                                                                                    "name": "data",
+                                                                                                                                                    "type": "buffer",
+                                                                                                                                                    "label": "Data",
+                                                                                                                                                    "required": true,
+                                                                                                                                                    "semantic": "file:data"
+                                                                                                                                                }
+                                                                                                                                            ],
+                                                                                                                                            "type": "collection",
+                                                                                                                                            "label": "Source",
+                                                                                                                                            "required": true
+                                                                                                                                        }
+                                                                                                                                    ]
+                                                                                                                                },
+                                                                                                                                {
+                                                                                                                                    "label": "PDF document",
+                                                                                                                                    "value": "document",
+                                                                                                                                    "nested": [
+                                                                                                                                        {
+                                                                                                                                            "name": "pdfFileName",
+                                                                                                                                            "type": "filename",
+                                                                                                                                            "label": "Filename",
+                                                                                                                                            "required": true,
+                                                                                                                                            "semantic": "file:name",
+                                                                                                                                            "extension": [
+                                                                                                                                                "pdf"
+                                                                                                                                            ]
+                                                                                                                                        },
+                                                                                                                                        {
+                                                                                                                                            "name": "pdfFileData",
+                                                                                                                                            "type": "buffer",
+                                                                                                                                            "label": "Data",
+                                                                                                                                            "required": true,
+                                                                                                                                            "semantic": "file:data"
+                                                                                                                                        }
+                                                                                                                                    ]
+                                                                                                                                }
+                                                                                                                            ],
+                                                                                                                            "required": true
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                                    "type": "collection",
+                                                                                                                    "label": "Content"
+                                                                                                                },
+                                                                                                                "type": "array",
+                                                                                                                "label": "Content",
+                                                                                                                "labels": {
+                                                                                                                    "add": "Add content"
+                                                                                                                },
+                                                                                                                "required": true
+                                                                                                            }
+                                                                                                        ]
+                                                                                                    }
+                                                                                                ],
+                                                                                                "mappable": false,
+                                                                                                "required": true
+                                                                                            }
+                                                                                        ]
+                                                                                    }
+                                                                                ],
+                                                                                "required": true
+                                                                            }
+                                                                        ],
+                                                                        "type": "collection",
+                                                                        "label": "Content"
+                                                                    },
+                                                                    "type": "array",
+                                                                    "label": "Content",
+                                                                    "labels": {
+                                                                        "add": "Add content"
+                                                                    },
+                                                                    "required": true
+                                                                }
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "mappable": false,
+                                                    "required": true
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "Assistant",
+                                            "value": "assistant",
+                                            "nested": [
+                                                {
+                                                    "name": "inputType",
+                                                    "type": "select",
+                                                    "label": "Input Type",
+                                                    "default": "single",
+                                                    "options": [
+                                                        {
+                                                            "label": "Single string",
+                                                            "value": "single",
+                                                            "nested": [
+                                                                {
+                                                                    "help": "If the request ends with an assistant turn, then the response content will continue directly from that last turn.",
+                                                                    "name": "content",
+                                                                    "type": "text",
+                                                                    "label": "Content",
+                                                                    "required": true
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "label": "Multiple content blocks",
+                                                            "value": "multiple",
+                                                            "nested": [
+                                                                {
+                                                                    "name": "content",
+                                                                    "spec": {
+                                                                        "spec": [
+                                                                            {
+                                                                                "help": "For models that support image content blocks (vision), see the [Anthropic model comparison table](https://docs.anthropic.com/en/docs/about-claude/models#model-comparison-table).",
+                                                                                "name": "type",
+                                                                                "type": "select",
+                                                                                "label": "Type",
+                                                                                "options": [
+                                                                                    {
+                                                                                        "label": "Text",
+                                                                                        "value": "text",
+                                                                                        "nested": [
+                                                                                            {
+                                                                                                "help": "Content of the message on behalf of the selected **Role** .",
+                                                                                                "name": "text",
+                                                                                                "type": "text",
+                                                                                                "label": "Text",
+                                                                                                "required": true
+                                                                                            }
+                                                                                        ]
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "Tool use",
+                                                                                        "value": "tool_use",
+                                                                                        "nested": [
+                                                                                            {
+                                                                                                "name": "id",
+                                                                                                "type": "text",
+                                                                                                "label": "Tool ID",
+                                                                                                "required": true
+                                                                                            },
+                                                                                            {
+                                                                                                "name": "name",
+                                                                                                "type": "text",
+                                                                                                "label": "Name",
+                                                                                                "required": true
+                                                                                            },
+                                                                                            {
+                                                                                                "help": "To map a value from a previous module, follow the syntax `{{1.id}}`.",
+                                                                                                "name": "input",
+                                                                                                "type": "editor",
+                                                                                                "label": "Tool input",
+                                                                                                "editor": "monaco",
+                                                                                                "default": "{}",
+                                                                                                "language": "json",
+                                                                                                "required": true
+                                                                                            }
+                                                                                        ]
+                                                                                    }
+                                                                                ],
+                                                                                "required": true
+                                                                            }
+                                                                        ],
+                                                                        "type": "collection",
+                                                                        "label": "Content"
+                                                                    },
+                                                                    "type": "array",
+                                                                    "label": "Content",
+                                                                    "labels": {
+                                                                        "add": "Add content"
+                                                                    },
+                                                                    "required": true
+                                                                }
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "mappable": false,
+                                                    "required": true
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "required": true
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Message"
+                        },
+                        "type": "array",
+                        "label": "Messages",
+                        "required": true
+                    },
+                    {
+                        "name": "tools",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "type",
+                                    "type": "select",
+                                    "label": "Type",
+                                    "options": [
+                                        {
+                                            "label": "Custom Tool",
+                                            "value": "custom",
+                                            "nested": [
+                                                {
+                                                    "name": "name",
+                                                    "type": "text",
+                                                    "label": "Name",
+                                                    "required": true,
+                                                    "validate": {
+                                                        "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "input_schema",
+                                                    "spec": [
+                                                        {
+                                                            "name": "type",
+                                                            "type": "hidden",
+                                                            "default": "object"
+                                                        },
+                                                        {
+                                                            "name": "additionalProperties",
+                                                            "type": "hidden",
+                                                            "default": false
+                                                        },
+                                                        {
+                                                            "help": "A JSON Schema object describing the tool's input parameters. For example, `{\"location\": {\"type\": \"string\", \"description\": \"City and country\"}}`.",
+                                                            "name": "properties",
+                                                            "type": "json",
+                                                            "label": "Properties (JSON)",
+                                                            "required": true
+                                                        },
+                                                        {
+                                                            "name": "required",
+                                                            "spec": {
+                                                                "type": "text",
+                                                                "label": "Property Name",
+                                                                "required": true
+                                                            },
+                                                            "type": "array",
+                                                            "label": "Required Properties",
+                                                            "labels": {
+                                                                "add": "Add required property"
+                                                            }
+                                                        }
+                                                    ],
+                                                    "type": "collection",
+                                                    "label": "Input Schema"
+                                                },
+                                                {
+                                                    "help": "Description of what this tool does.",
+                                                    "name": "description",
+                                                    "type": "text",
+                                                    "label": "Description"
+                                                },
+                                                {
+                                                    "help": "Enable eager input streaming for this tool. When `Yes`, tool input parameters will be streamed incrementally as they are generated, and types will be inferred on-the-fly rather than buffering the full JSON output. When `No`, streaming is disabled for this tool even if the fine-grained-tool-streaming beta is active. When `empty` (default), uses the default behavior based on beta headers.",
+                                                    "name": "eager_input_streaming",
+                                                    "type": "boolean",
+                                                    "label": "Eager Input Streaming"
+                                                },
+                                                "rpc://anthropic-claude/1/commonToolsConfiguration?include_input_examples=true&include_code_execution=true"
+                                            ]
+                                        },
+                                        {
+                                            "label": "Bash",
+                                            "value": "bash_20250124",
+                                            "nested": [
+                                                "rpc://anthropic-claude/1/commonToolsConfiguration?include_input_examples=true"
+                                            ]
+                                        },
+                                        {
+                                            "label": "Code Execution",
+                                            "value": "code_execution_20260120",
+                                            "nested": [
+                                                "rpc://anthropic-claude/1/commonToolsConfiguration?include_code_execution=true"
+                                            ]
+                                        },
+                                        {
+                                            "label": "Computer Use",
+                                            "value": "computer_20251124",
+                                            "nested": [
+                                                {
+                                                    "name": "display_height_px",
+                                                    "type": "integer",
+                                                    "label": "Display Height (px)",
+                                                    "required": true,
+                                                    "validate": {
+                                                        "min": 1
+                                                    }
+                                                },
+                                                {
+                                                    "name": "display_width_px",
+                                                    "type": "integer",
+                                                    "label": "Display Width (px)",
+                                                    "required": true,
+                                                    "validate": {
+                                                        "min": 1
+                                                    }
+                                                },
+                                                {
+                                                    "help": "The X11 display number, for example, `0`, `1` for the display number.",
+                                                    "name": "display_number",
+                                                    "type": "integer",
+                                                    "label": "Display Number"
+                                                },
+                                                {
+                                                    "help": "Whether to enable an action to take a zoomed-in screenshot of the screen.",
+                                                    "name": "enable_zoom",
+                                                    "type": "boolean",
+                                                    "label": "Enable Zoom"
+                                                },
+                                                "rpc://anthropic-claude/1/commonToolsConfiguration?include_input_examples=true"
+                                            ]
+                                        },
+                                        {
+                                            "label": "Memory Tool",
+                                            "value": "memory_20250818",
+                                            "nested": [
+                                                "rpc://anthropic-claude/1/commonToolsConfiguration?include_input_examples=true"
+                                            ]
+                                        },
+                                        {
+                                            "label": "Text Editor",
+                                            "value": "text_editor_20250728",
+                                            "nested": [
+                                                {
+                                                    "help": "Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full file.",
+                                                    "name": "max_characters",
+                                                    "type": "integer",
+                                                    "label": "Max Characters",
+                                                    "validate": {
+                                                        "min": 1
+                                                    }
+                                                },
+                                                "rpc://anthropic-claude/1/commonToolsConfiguration?include_input_examples=true"
+                                            ]
+                                        },
+                                        {
+                                            "label": "Web Search",
+                                            "value": "web_search_20260209",
+                                            "nested": [
+                                                {
+                                                    "help": "Parameters for the user's location. Used to provide more relevant search results.",
+                                                    "name": "user_location",
+                                                    "spec": [
+                                                        {
+                                                            "name": "city",
+                                                            "type": "text",
+                                                            "label": "City"
+                                                        },
+                                                        {
+                                                            "help": "The two letter ISO country code of the user. For example, `US`. Some countries are not supported by Anthropic.",
+                                                            "name": "country",
+                                                            "type": "text",
+                                                            "label": "Country"
+                                                        },
+                                                        {
+                                                            "name": "region",
+                                                            "type": "text",
+                                                            "label": "Region"
+                                                        },
+                                                        {
+                                                            "help": "The [IANA](https://nodatime.org/TimeZones) timezone of the user. For example, `Europe/Prague`.",
+                                                            "name": "timezone",
+                                                            "type": "text",
+                                                            "label": "Timezone"
+                                                        }
+                                                    ],
+                                                    "type": "collection",
+                                                    "label": "User Location"
+                                                },
+                                                {
+                                                    "help": "Maximum number of times the tool can be used in the API request.",
+                                                    "name": "max_uses",
+                                                    "type": "integer",
+                                                    "label": "Max Uses"
+                                                },
+                                                "rpc://anthropic-claude/1/commonToolsConfiguration?include_code_execution=true&include_domains_filter=true"
+                                            ]
+                                        },
+                                        {
+                                            "label": "Web Fetch",
+                                            "value": "web_fetch_20260309",
+                                            "nested": [
+                                                {
+                                                    "name": "citations",
+                                                    "spec": [
+                                                        {
+                                                            "help": "When enabled, the response includes source metadata for fetched content, allowing you to attribute information to its origin.",
+                                                            "name": "enabled",
+                                                            "type": "boolean",
+                                                            "label": "Enabled"
+                                                        }
+                                                    ],
+                                                    "type": "collection",
+                                                    "label": "Citations"
+                                                },
+                                                {
+                                                    "help": "Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.",
+                                                    "name": "max_content_tokens",
+                                                    "type": "integer",
+                                                    "label": "Max Content Tokens",
+                                                    "validate": {
+                                                        "min": 1
+                                                    }
+                                                },
+                                                {
+                                                    "help": "Maximum number of times the tool can be used in the API request.",
+                                                    "name": "max_uses",
+                                                    "type": "integer",
+                                                    "label": "Max Uses",
+                                                    "validate": {
+                                                        "min": 1
+                                                    }
+                                                },
+                                                {
+                                                    "help": "Whether to use cached content. Set to `No` to bypass the cache and fetch fresh content. Only set to `No` when the user explicitly requests fresh content or when fetching rapidly-changing sources.",
+                                                    "name": "use_cache",
+                                                    "type": "boolean",
+                                                    "label": "Use Cache"
+                                                },
+                                                "rpc://anthropic-claude/1/commonToolsConfiguration?include_code_execution=true&include_domains_filter=true"
+                                            ]
+                                        },
+                                        {
+                                            "label": "Tool Search — BM25",
+                                            "value": "tool_search_tool_bm25_20251119",
+                                            "nested": [
+                                                "rpc://anthropic-claude/1/commonToolsConfiguration"
+                                            ]
+                                        },
+                                        {
+                                            "label": "Tool Search — Regex",
+                                            "value": "tool_search_tool_regex_20251119",
+                                            "nested": [
+                                                "rpc://anthropic-claude/1/commonToolsConfiguration"
+                                            ]
+                                        },
+                                        {
+                                            "label": "MCP Toolset",
+                                            "value": "mcp_toolset",
+                                            "nested": [
+                                                {
+                                                    "text": "To use this tool, you must first add an MCP server in the **MCP Servers** field under advanced settings. Otherwise, you will receive an error.",
+                                                    "type": "banner",
+                                                    "theme": "warning"
+                                                },
+                                                {
+                                                    "name": "mcp_server_name",
+                                                    "type": "text",
+                                                    "label": "MCP Server Name",
+                                                    "required": true
+                                                },
+                                                {
+                                                    "name": "cache_control",
+                                                    "spec": [
+                                                        {
+                                                            "name": "type",
+                                                            "type": "hidden",
+                                                            "default": "ephemeral"
+                                                        },
+                                                        {
+                                                            "name": "ttl",
+                                                            "type": "select",
+                                                            "label": "TTL",
+                                                            "options": [
+                                                                {
+                                                                    "label": "5 minutes",
+                                                                    "value": "5m"
+                                                                },
+                                                                {
+                                                                    "label": "1 hour",
+                                                                    "value": "1h"
+                                                                }
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "type": "collection",
+                                                    "label": "Cache Control"
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "required": true
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Tool"
+                        },
+                        "type": "array",
+                        "label": "Tools"
+                    },
+                    {
+                        "name": "tool_choice",
+                        "spec": [
+                            {
+                                "name": "type",
+                                "type": "select",
+                                "label": "Type",
+                                "validate": {
+                                    "enum": [
+                                        "auto",
+                                        "any",
+                                        "tool",
+                                        "none"
+                                    ]
+                                }
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Tool Choice"
+                    },
+                    {
+                        "name": "mcp_servers",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "type",
+                                    "type": "hidden"
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name",
+                                    "required": true
+                                },
+                                {
+                                    "name": "url",
+                                    "type": "text",
+                                    "label": "URL",
+                                    "required": true
+                                },
+                                {
+                                    "name": "authorization_token",
+                                    "type": "text",
+                                    "label": "Authorization Token"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "MCP Server"
+                        },
+                        "type": "array",
+                        "label": "MCP Servers"
+                    },
+                    {
+                        "name": "thinking",
+                        "spec": [
+                            {
+                                "name": "type",
+                                "type": "select",
+                                "label": "Type",
+                                "validate": {
+                                    "enum": [
+                                        "adaptive",
+                                        "enabled",
+                                        "disabled"
+                                    ]
+                                }
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Extended Thinking"
+                    },
+                    {
+                        "name": "container",
+                        "spec": [
+                            {
+                                "name": "id",
+                                "type": "text",
+                                "label": "Container ID"
+                            },
+                            {
+                                "name": "skills",
+                                "spec": {
+                                    "name": "value",
+                                    "spec": [
+                                        {
+                                            "name": "type",
+                                            "type": "select",
+                                            "label": "Type",
+                                            "options": {
+                                                "store": [
+                                                    {
+                                                        "label": "Custom",
+                                                        "value": "custom"
+                                                    },
+                                                    {
+                                                        "label": "Anthropic",
+                                                        "value": "anthropic"
+                                                    }
+                                                ]
+                                            },
+                                            "required": true
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Skill"
+                                },
+                                "type": "array",
+                                "label": "Skills",
+                                "validate": {
+                                    "maxItems": 8
+                                }
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Container"
+                    },
+                    {
+                        "name": "system",
+                        "type": "text",
+                        "label": "System Prompt"
+                    },
+                    {
+                        "name": "metadata",
+                        "spec": [
+                            {
+                                "name": "user_id",
+                                "type": "text",
+                                "label": "User ID"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Metadata"
+                    },
+                    {
+                        "name": "stop_sequences",
+                        "spec": {
+                            "name": "value",
+                            "type": "text",
+                            "label": "Stop Sequence"
+                        },
+                        "type": "array",
+                        "label": "Stop Sequences"
+                    },
+                    {
+                        "name": "temperature",
+                        "type": "number",
+                        "label": "Temperature",
+                        "validate": {
+                            "max": 1,
+                            "min": 0
+                        }
+                    },
+                    {
+                        "name": "top_p",
+                        "type": "number",
+                        "label": "Top P",
+                        "validate": {
+                            "max": 1
+                        }
+                    },
+                    {
+                        "name": "top_k",
+                        "type": "uinteger",
+                        "label": "Top K"
+                    },
+                    {
+                        "name": "outputFormat",
+                        "spec": [
+                            {
+                                "name": "type",
+                                "type": "select",
+                                "label": "Type",
+                                "validate": {
+                                    "enum": [
+                                        "text",
+                                        "json_schema"
+                                    ]
+                                }
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Output Format"
+                    },
+                    {
+                        "name": "additionalParameters",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "key",
+                                    "type": "text",
+                                    "label": "Parameter Name",
+                                    "required": true
+                                },
+                                {
+                                    "name": "type",
+                                    "type": "select",
+                                    "label": "Input Type",
+                                    "options": [
+                                        {
+                                            "label": "Text",
+                                            "value": "text",
+                                            "nested": [
+                                                {
+                                                    "name": "value",
+                                                    "type": "text",
+                                                    "label": "Parameter Value"
+                                                }
+                                            ],
+                                            "default": true
+                                        },
+                                        {
+                                            "label": "Number",
+                                            "value": "number",
+                                            "nested": [
+                                                {
+                                                    "name": "value",
+                                                    "type": "number",
+                                                    "label": "Parameter Value"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "Boolean",
+                                            "value": "boolean",
+                                            "nested": [
+                                                {
+                                                    "name": "value",
+                                                    "type": "boolean",
+                                                    "label": "Parameter Value"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "Date",
+                                            "value": "date",
+                                            "nested": [
+                                                {
+                                                    "name": "value",
+                                                    "type": "date",
+                                                    "label": "Parameter Value"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "Tools",
+                                            "value": "tools",
+                                            "nested": [
+                                                {
+                                                    "name": "value",
+                                                    "spec": {
+                                                        "type": "text",
+                                                        "label": "Parameter Value"
+                                                    },
+                                                    "type": "array",
+                                                    "label": "Parameter Values",
+                                                    "labels": {
+                                                        "add": "Add parameter value"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "Any",
+                                            "value": "any",
+                                            "nested": [
+                                                {
+                                                    "name": "value",
+                                                    "type": "any",
+                                                    "label": "Parameter Value"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Input Parameter"
+                        },
+                        "type": "array",
+                        "label": "Other Input Parameters"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "files",
+                        "spec": [
+                            {
+                                "name": "fileName",
+                                "type": "filename",
+                                "label": "File Name",
+                                "semantic": "file:name"
+                            },
+                            {
+                                "name": "fileData",
+                                "type": "buffer",
+                                "label": "File Data",
+                                "semantic": "file:data"
+                            },
+                            {
+                                "name": "fileId",
+                                "type": "text",
+                                "label": "File ID"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Files"
+                    },
+                    {
+                        "name": "textResponse",
+                        "type": "text",
+                        "label": "Text Response"
+                    },
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "Unique ID"
+                    },
+                    {
+                        "name": "type",
+                        "type": "text",
+                        "label": "Type"
+                    },
+                    {
+                        "name": "role",
+                        "type": "text",
+                        "label": "Role"
+                    },
+                    {
+                        "name": "content",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "type",
+                                    "type": "text",
+                                    "label": "Type"
+                                },
+                                {
+                                    "name": "thinking",
+                                    "type": "text",
+                                    "label": "Thinking"
+                                },
+                                {
+                                    "name": "signature",
+                                    "type": "text",
+                                    "label": "Signature"
+                                },
+                                {
+                                    "name": "text",
+                                    "type": "text",
+                                    "label": "Text"
+                                },
+                                {
+                                    "name": "id",
+                                    "type": "text",
+                                    "label": "ID"
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name"
+                                },
+                                {
+                                    "name": "input",
+                                    "spec": [
+                                        {
+                                            "name": "query",
+                                            "type": "text",
+                                            "label": "Query"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Input"
+                                },
+                                {
+                                    "name": "caller",
+                                    "spec": [
+                                        {
+                                            "name": "type",
+                                            "type": "text",
+                                            "label": "Type"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Caller"
+                                },
+                                {
+                                    "name": "tool_use_id",
+                                    "type": "text",
+                                    "label": "Tool Use ID"
+                                },
+                                {
+                                    "name": "content",
+                                    "spec": {
+                                        "spec": [
+                                            {
+                                                "name": "type",
+                                                "type": "text",
+                                                "label": "Type"
+                                            },
+                                            {
+                                                "name": "title",
+                                                "type": "text",
+                                                "label": "Title"
+                                            },
+                                            {
+                                                "name": "url",
+                                                "type": "text",
+                                                "label": "URL"
+                                            },
+                                            {
+                                                "name": "encrypted_content",
+                                                "type": "text",
+                                                "label": "Encrypted Content"
+                                            },
+                                            {
+                                                "name": "page_age",
+                                                "type": "text",
+                                                "label": "Page Age"
+                                            },
+                                            {
+                                                "name": "tool_references",
+                                                "spec": {
+                                                    "spec": [
+                                                        {
+                                                            "name": "type",
+                                                            "type": "text",
+                                                            "label": "Type"
+                                                        },
+                                                        {
+                                                            "name": "tool_name",
+                                                            "type": "text",
+                                                            "label": "Tool Name"
+                                                        }
+                                                    ],
+                                                    "type": "collection"
+                                                },
+                                                "type": "array",
+                                                "label": "Tool References"
+                                            }
+                                        ],
+                                        "type": "collection"
+                                    },
+                                    "type": "array",
+                                    "label": "Content"
+                                },
+                                {
+                                    "name": "citations",
+                                    "spec": [
+                                        {
+                                            "name": "type",
+                                            "type": "text",
+                                            "label": "Type"
+                                        },
+                                        {
+                                            "name": "cited_text",
+                                            "type": "text",
+                                            "label": "Cited Text"
+                                        },
+                                        {
+                                            "name": "url",
+                                            "type": "text",
+                                            "label": "URL"
+                                        },
+                                        {
+                                            "name": "title",
+                                            "type": "text",
+                                            "label": "Title"
+                                        },
+                                        {
+                                            "name": "encrypted_index",
+                                            "type": "text",
+                                            "label": "Encrypted Index"
+                                        }
+                                    ],
+                                    "type": "array",
+                                    "label": "Citations"
+                                }
+                            ],
+                            "type": "collection"
+                        },
+                        "type": "array",
+                        "label": "Content"
+                    },
+                    {
+                        "name": "model",
+                        "type": "text",
+                        "label": "Model"
+                    },
+                    {
+                        "name": "container",
+                        "spec": [
+                            {
+                                "name": "id",
+                                "type": "text",
+                                "label": "ID"
+                            },
+                            {
+                                "name": "expires_at",
+                                "type": "date",
+                                "label": "Expires at"
+                            },
+                            {
+                                "name": "skills",
+                                "spec": {
+                                    "spec": [
+                                        {
+                                            "name": "type",
+                                            "type": "text",
+                                            "label": "Type"
+                                        },
+                                        {
+                                            "name": "skill_id",
+                                            "type": "text",
+                                            "label": "Skill ID"
+                                        },
+                                        {
+                                            "name": "version",
+                                            "type": "text",
+                                            "label": "Version"
+                                        }
+                                    ],
+                                    "type": "collection"
+                                },
+                                "type": "array",
+                                "label": "Skills"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Container"
+                    },
+                    {
+                        "name": "stop_reason",
+                        "type": "text",
+                        "label": "Stop Reason"
+                    },
+                    {
+                        "name": "stop_sequence",
+                        "type": "text",
+                        "label": "Stop Sequence"
+                    },
+                    {
+                        "name": "stop_details",
+                        "spec": [
+                            {
+                                "name": "type",
+                                "type": "text",
+                                "label": "Type"
+                            },
+                            {
+                                "name": "category",
+                                "type": "text",
+                                "label": "Category"
+                            },
+                            {
+                                "name": "explanation",
+                                "type": "text",
+                                "label": "Explanation"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Stop Details"
+                    },
+                    {
+                        "name": "usage",
+                        "spec": [
+                            {
+                                "name": "input_tokens",
+                                "type": "uinteger",
+                                "label": "Input Tokens"
+                            },
+                            {
+                                "name": "cache_creation_input_tokens",
+                                "type": "number",
+                                "label": "Cache Creation Input Tokens"
+                            },
+                            {
+                                "name": "cache_read_input_tokens",
+                                "type": "number",
+                                "label": "Cache Read Input Tokens"
+                            },
+                            {
+                                "name": "output_tokens",
+                                "type": "uinteger",
+                                "label": "Output Tokens"
+                            },
+                            {
+                                "name": "output_tokens_details",
+                                "spec": [
+                                    {
+                                        "name": "thinking_tokens",
+                                        "type": "uinteger",
+                                        "label": "Thinking Tokens"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Output Tokens Details"
+                            },
+                            {
+                                "name": "cache_creation",
+                                "spec": [
+                                    {
+                                        "name": "ephemeral_5m_input_tokens",
+                                        "type": "number",
+                                        "label": "Ephemeral 5m Input Tokens"
+                                    },
+                                    {
+                                        "name": "ephemeral_1h_input_tokens",
+                                        "type": "number",
+                                        "label": "Ephemeral 1h Input Tokens"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Cache Creation"
+                            },
+                            {
+                                "name": "service_tier",
+                                "type": "text",
+                                "label": "Service Tier"
+                            },
+                            {
+                                "name": "server_tool_use",
+                                "spec": [
+                                    {
+                                        "name": "web_search_requests",
+                                        "type": "number",
+                                        "label": "Web Search Requests"
+                                    },
+                                    {
+                                        "name": "web_fetch_requests",
+                                        "type": "number",
+                                        "label": "Web Fetch Requests"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Server Tool Use"
+                            },
+                            {
+                                "name": "inference_geo",
+                                "type": "text",
+                                "label": "Inference Geo"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Usage"
+                    },
+                    {
+                        "name": "tools",
+                        "spec": [
+                            {
+                                "name": "type",
+                                "type": "text",
+                                "label": "Type"
+                            },
+                            {
+                                "name": "id",
+                                "type": "text",
+                                "label": "ID"
+                            },
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name"
+                            },
+                            {
+                                "name": "input",
+                                "spec": [
+                                    {
+                                        "name": "command",
+                                        "type": "text",
+                                        "label": "Command"
+                                    },
+                                    {
+                                        "name": "path",
+                                        "type": "text",
+                                        "label": "Path"
+                                    },
+                                    {
+                                        "name": "action",
+                                        "type": "text",
+                                        "label": "Action"
+                                    },
+                                    {
+                                        "name": "query",
+                                        "type": "text",
+                                        "label": "Query"
+                                    },
+                                    {
+                                        "name": "limit",
+                                        "type": "number",
+                                        "label": "Limit"
+                                    },
+                                    {
+                                        "name": "pattern",
+                                        "type": "text",
+                                        "label": "Pattern"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Input"
+                            },
+                            {
+                                "name": "caller",
+                                "spec": [
+                                    {
+                                        "name": "type",
+                                        "type": "text",
+                                        "label": "Type"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Caller"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Tools"
+                    }
+                ],
+                "advanced": true
+            },
+            "onerror": [
+                {
+                    "id": 13,
+                    "module": "telegram:SendReplyMessage",
+                    "version": 1,
+                    "parameters": {
+                        "__IMTCONN__": 8099159
+                    },
+                    "mapper": {
+                        "text": "⚠️ Daily Briefing Failed\r\n\r\nError: Claude analysis could not be generated for {{formatDate(addDays(now; -1); )}}\r\nIssue: {{9.error.message}}\r\n\nAction: Check Make.com logs and retry manually.\r\n\r\n— TashBot",
+                        "chatId": "6574576077",
+                        "parseMode": "",
+                        "replyMarkup": "",
+                        "messageThreadId": "",
+                        "replyToMessageId": "",
+                        "replyMarkupAssembleType": "reply_markup_enter"
+                    },
+                    "metadata": {
+                        "designer": {
+                            "x": 1232,
+                            "y": 150
+                        },
+                        "restore": {
+                            "expect": {
+                                "parseMode": {
+                                    "label": "Empty"
+                                },
+                                "disableNotification": {
+                                    "mode": "chose"
+                                },
+                                "replyMarkupAssembleType": {
+                                    "label": "Enter the Reply Markup"
+                                }
+                            },
+                            "parameters": {
+                                "__IMTCONN__": {
+                                    "data": {
+                                        "scoped": "true",
+                                        "connection": "telegram"
+                                    },
+                                    "label": "serviceflow_telegram_integration"
+                                }
+                            }
+                        },
+                        "parameters": [
+                            {
+                                "name": "__IMTCONN__",
+                                "type": "account:telegram",
+                                "label": "Connection",
+                                "required": true
+                            }
+                        ],
+                        "expect": [
+                            {
+                                "name": "chatId",
+                                "type": "text",
+                                "label": "Chat ID",
+                                "required": true
+                            },
+                            {
+                                "name": "text",
+                                "type": "text",
+                                "label": "Text",
+                                "required": true
+                            },
+                            {
+                                "name": "messageThreadId",
+                                "type": "number",
+                                "label": "Message Thread ID"
+                            },
+                            {
+                                "name": "parseMode",
+                                "type": "select",
+                                "label": "Parse Mode",
+                                "validate": {
+                                    "enum": [
+                                        "Markdown",
+                                        "HTML"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "disableNotification",
+                                "type": "boolean",
+                                "label": "Disable Notifications"
+                            },
+                            {
+                                "name": "disableWebPagePreview",
+                                "type": "boolean",
+                                "label": "Disable Link Previews"
+                            },
+                            {
+                                "name": "replyToMessageId",
+                                "type": "number",
+                                "label": "Original Message ID"
+                            },
+                            {
+                                "name": "replyMarkupAssembleType",
+                                "type": "select",
+                                "label": "Enter/Assemble the Reply Markup Field",
+                                "validate": {
+                                    "enum": [
+                                        "reply_markup_enter",
+                                        "reply_markup_assemble"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "replyMarkup",
+                                "type": "text",
+                                "label": "Reply Markup"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": 10,
+            "module": "json:ParseJSON",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "json": "{{trim(replace(replace(9.textResponse; \"```json\"; \"\"); \"```\"; \"\"))}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1232,
+                    "y": -150
+                },
+                "restore": {},
+                "parameters": [
+                    {
+                        "name": "type",
+                        "type": "udt",
+                        "label": "Data structure"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "json",
+                        "type": "text",
+                        "label": "JSON string",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 19,
+            "module": "airtable:ActionSearchRecords",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 8133055
+            },
+            "mapper": {
+                "base": "appxmQLIynjSS6YE0",
+                "table": "tblOZhUH4E1gSnA2w",
+                "formula": "{Date} = DATEADD(TODAY(), -1, 'days')",
+                "maxRecords": "10",
+                "useColumnId": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1505,
+                    "y": -34
+                },
+                "restore": {
+                    "expect": {
+                        "base": {
+                            "mode": "chose",
+                            "label": "AI Inbox Manager"
+                        },
+                        "sort": {
+                            "mode": "chose"
+                        },
+                        "view": {
+                            "mode": "chose"
+                        },
+                        "table": {
+                            "mode": "chose",
+                            "label": "Daily Metrics"
+                        },
+                        "fields": {
+                            "mode": "chose"
+                        },
+                        "useColumnId": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "airtable2"
+                            },
+                            "label": "AI Inbox OS"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use Column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "formula",
+                        "type": "text",
+                        "label": "Formula"
+                    },
+                    {
+                        "name": "maxRecords",
+                        "type": "integer",
+                        "label": "Limit"
+                    },
+                    {
+                        "name": "sort",
+                        "spec": [
+                            {
+                                "name": "field",
+                                "type": "select",
+                                "label": "Field",
+                                "dynamic": true,
+                                "options": []
+                            },
+                            {
+                                "name": "direction",
+                                "type": "select",
+                                "label": "Direction",
+                                "options": [
+                                    {
+                                        "label": "Descending",
+                                        "value": "desc"
+                                    },
+                                    {
+                                        "label": "Ascending",
+                                        "value": "asc"
+                                    }
+                                ]
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Sort"
+                    },
+                    {
+                        "name": "view",
+                        "type": "select",
+                        "label": "View"
+                    },
+                    {
+                        "name": "fields",
+                        "type": "select",
+                        "label": "Output Fields",
+                        "multiple": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "__IMTLENGTH__",
+                        "type": "uinteger",
+                        "label": "Total number of bundles"
+                    },
+                    {
+                        "name": "__IMTINDEX__",
+                        "type": "uinteger",
+                        "label": "Bundle order position"
+                    },
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created Time"
+                    },
+                    {
+                        "name": "Id",
+                        "type": "number",
+                        "label": "Id"
+                    },
+                    {
+                        "name": "Total Emails",
+                        "type": "number",
+                        "label": "Total Emails"
+                    },
+                    {
+                        "name": "Leads Count",
+                        "type": "number",
+                        "label": "Leads Count"
+                    },
+                    {
+                        "name": "Needs Action Count",
+                        "type": "number",
+                        "label": "Needs Action Count"
+                    },
+                    {
+                        "name": "Follow-ups Count",
+                        "type": "number",
+                        "label": "Follow-ups Count"
+                    },
+                    {
+                        "name": "Awaiting Response Count",
+                        "type": "number",
+                        "label": "Awaiting Response Count"
+                    },
+                    {
+                        "name": "Attachments Processed",
+                        "type": "number",
+                        "label": "Attachments Processed"
+                    },
+                    {
+                        "name": "Threads Active",
+                        "type": "number",
+                        "label": "Threads Active"
+                    },
+                    {
+                        "name": "Emails Cleaned",
+                        "type": "number",
+                        "label": "Emails Cleaned"
+                    },
+                    {
+                        "name": "Contacts Flagged for Outreach",
+                        "type": "number",
+                        "label": "Contacts Flagged for Outreach"
+                    },
+                    {
+                        "name": "Date",
+                        "time": false,
+                        "type": "date",
+                        "label": "Date"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 16,
+            "module": "airtable:ActionUpdateRecords",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 8133055
+            },
+            "mapper": {
+                "id": "{{19.id}}",
+                "base": "appxmQLIynjSS6YE0",
+                "table": "tblOZhUH4E1gSnA2w",
+                "record": {
+                    "fld8yKFg3BpujEsHi": "{{19.`Follow-ups Count`}}",
+                    "fldMwbuMdwGw6LpRc": "{{19.`Attachments Processed`}}",
+                    "fldOI3mUYbweChRDZ": "{{10.total_emails}}",
+                    "fldaZ0xkyqkegaT3X": "{{10.leads_count}}",
+                    "fldalebMtQF5UWdU5": "{{19.`Threads Active`}}",
+                    "fldfU43wLZS33YEaa": "{{19.`Contacts Flagged for Outreach`}}",
+                    "fldj6SnLxMoIkBZPM": "{{10.needs_action_count}}",
+                    "fldtsPrFENwTc2s4w": "{{19.`Awaiting Response Count`}}"
+                },
+                "typecast": false,
+                "useColumnId": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1828,
+                    "y": -31
+                },
+                "restore": {
+                    "expect": {
+                        "base": {
+                            "label": "AI Inbox Manager"
+                        },
+                        "table": {
+                            "label": "Daily Metrics"
+                        },
+                        "typecast": {
+                            "mode": "chose"
+                        },
+                        "useColumnId": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "airtable2"
+                            },
+                            "label": "AI Inbox OS"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "typecast",
+                        "type": "boolean",
+                        "label": "Smart links",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use Column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "Record ID",
+                        "required": true
+                    },
+                    {
+                        "name": "record",
+                        "spec": [
+                            {
+                                "name": "fldOI3mUYbweChRDZ",
+                                "type": "number",
+                                "label": "Total Emails"
+                            },
+                            {
+                                "name": "fldaZ0xkyqkegaT3X",
+                                "type": "number",
+                                "label": "Leads Count"
+                            },
+                            {
+                                "name": "fldj6SnLxMoIkBZPM",
+                                "type": "number",
+                                "label": "Needs Action Count"
+                            },
+                            {
+                                "name": "fld8yKFg3BpujEsHi",
+                                "type": "number",
+                                "label": "Follow-ups Count"
+                            },
+                            {
+                                "name": "fldtsPrFENwTc2s4w",
+                                "type": "number",
+                                "label": "Awaiting Response Count"
+                            },
+                            {
+                                "name": "fldMwbuMdwGw6LpRc",
+                                "type": "number",
+                                "label": "Attachments Processed"
+                            },
+                            {
+                                "name": "fldalebMtQF5UWdU5",
+                                "type": "number",
+                                "label": "Threads Active"
+                            },
+                            {
+                                "name": "fldME1SrhzH2dQgA2",
+                                "type": "number",
+                                "label": "Emails Cleaned"
+                            },
+                            {
+                                "name": "fldfU43wLZS33YEaa",
+                                "type": "number",
+                                "label": "Contacts Flagged for Outreach"
+                            },
+                            {
+                                "name": "fldM0TGaU4LB0oU1M",
+                                "time": false,
+                                "type": "date",
+                                "label": "Date"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Record"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created Time"
+                    },
+                    {
+                        "name": "Id",
+                        "type": "number",
+                        "label": "Id"
+                    },
+                    {
+                        "name": "Total Emails",
+                        "type": "number",
+                        "label": "Total Emails"
+                    },
+                    {
+                        "name": "Leads Count",
+                        "type": "number",
+                        "label": "Leads Count"
+                    },
+                    {
+                        "name": "Needs Action Count",
+                        "type": "number",
+                        "label": "Needs Action Count"
+                    },
+                    {
+                        "name": "Follow-ups Count",
+                        "type": "number",
+                        "label": "Follow-ups Count"
+                    },
+                    {
+                        "name": "Awaiting Response Count",
+                        "type": "number",
+                        "label": "Awaiting Response Count"
+                    },
+                    {
+                        "name": "Attachments Processed",
+                        "type": "number",
+                        "label": "Attachments Processed"
+                    },
+                    {
+                        "name": "Threads Active",
+                        "type": "number",
+                        "label": "Threads Active"
+                    },
+                    {
+                        "name": "Emails Cleaned",
+                        "type": "number",
+                        "label": "Emails Cleaned"
+                    },
+                    {
+                        "name": "Contacts Flagged for Outreach",
+                        "type": "number",
+                        "label": "Contacts Flagged for Outreach"
+                    },
+                    {
+                        "name": "Date",
+                        "time": false,
+                        "type": "date",
+                        "label": "Date"
+                    }
+                ]
+            },
+            "onerror": [
+                {
+                    "id": 30,
+                    "module": "builtin:Resume",
+                    "version": 1,
+                    "parameters": {},
+                    "mapper": {
+                        "Id": "{{19.Id}}",
+                        "id": "{{19.id}}",
+                        "Date": "{{19.Date}}",
+                        "Leads Count": "{{19.`Leads Count`}}",
+                        "createdTime": "{{19.createdTime}}",
+                        "Total Emails": "{{19.`Total Emails`}}",
+                        "Emails Cleaned": "{{19.`Emails Cleaned`}}",
+                        "Threads Active": "{{19.`Threads Active`}}",
+                        "Follow-ups Count": "{{19.`Follow-ups Count`}}",
+                        "Needs Action Count": "{{19.`Needs Action Count`}}",
+                        "Attachments Processed": "{{19.`Attachments Processed`}}",
+                        "Awaiting Response Count": "{{19.`Awaiting Response Count`}}",
+                        "Contacts Flagged for Outreach": "{{19.`Contacts Flagged for Outreach`}}"
+                    },
+                    "metadata": {
+                        "designer": {
+                            "x": 2128,
+                            "y": 119
+                        },
+                        "restore": {},
+                        "expect": [
+                            {
+                                "name": "id",
+                                "type": "text",
+                                "label": "ID"
+                            },
+                            {
+                                "name": "createdTime",
+                                "type": "date",
+                                "label": "Created Time"
+                            },
+                            {
+                                "name": "Id",
+                                "type": "number"
+                            },
+                            {
+                                "name": "Total Emails",
+                                "type": "number"
+                            },
+                            {
+                                "name": "Leads Count",
+                                "type": "number"
+                            },
+                            {
+                                "name": "Needs Action Count",
+                                "type": "number"
+                            },
+                            {
+                                "name": "Follow-ups Count",
+                                "type": "number"
+                            },
+                            {
+                                "name": "Awaiting Response Count",
+                                "type": "number"
+                            },
+                            {
+                                "name": "Attachments Processed",
+                                "type": "number"
+                            },
+                            {
+                                "name": "Threads Active",
+                                "type": "number"
+                            },
+                            {
+                                "name": "Emails Cleaned",
+                                "type": "number"
+                            },
+                            {
+                                "name": "Contacts Flagged for Outreach",
+                                "type": "number"
+                            },
+                            {
+                                "name": "Date",
+                                "time": false,
+                                "type": "date"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": 11,
+            "module": "telegram:SendReplyMessage",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 8195095
+            },
+            "mapper": {
+                "text": "☀️ Good morning. Here's your daily briefing for yesterday.\n\n📥 INBOX SUMMARY\n{{10.inbox_summary}}\n\n⚠️ NEEDS ATTENTION\n{{10.needs_attention}}\n\n💡 OPPORTUNITIES\n{{10.opportunities}}\n\n💰 FINANCE TRACKER\n{{10.finance_tracker}}\n\n📊 WORKLOAD HEALTH\n{{10.workload_health}}\n\n🧠 PRODUCTIVITY INSIGHT\n{{10.productivity_insight}}\n\n✅ ACTION RECOMMENDATIONS\n{{10.action_recommendations}}\n\n🧹 INBOX MAINTENANCE\r\n{{19.`Emails Cleaned`}} Emails Cleaned old emails automatically cleaned overnight.\n\nReady for the day ahead?\n— TashBot",
+                "chatId": "6574576077",
+                "parseMode": "",
+                "replyMarkup": "",
+                "messageThreadId": "",
+                "replyToMessageId": "",
+                "replyMarkupAssembleType": "reply_markup_enter"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 2128,
+                    "y": -181
+                },
+                "restore": {
+                    "expect": {
+                        "parseMode": {
+                            "label": "Empty"
+                        },
+                        "disableNotification": {
+                            "mode": "chose"
+                        },
+                        "replyMarkupAssembleType": {
+                            "label": "Enter the Reply Markup"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "telegram"
+                            },
+                            "label": "Tashi Bot"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:telegram",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "chatId",
+                        "type": "text",
+                        "label": "Chat ID",
+                        "required": true
+                    },
+                    {
+                        "name": "text",
+                        "type": "text",
+                        "label": "Text",
+                        "required": true
+                    },
+                    {
+                        "name": "messageThreadId",
+                        "type": "number",
+                        "label": "Message Thread ID"
+                    },
+                    {
+                        "name": "parseMode",
+                        "type": "select",
+                        "label": "Parse Mode",
+                        "validate": {
+                            "enum": [
+                                "Markdown",
+                                "HTML"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "disableNotification",
+                        "type": "boolean",
+                        "label": "Disable Notifications"
+                    },
+                    {
+                        "name": "disableWebPagePreview",
+                        "type": "boolean",
+                        "label": "Disable Link Previews"
+                    },
+                    {
+                        "name": "replyToMessageId",
+                        "type": "number",
+                        "label": "Original Message ID"
+                    },
+                    {
+                        "name": "replyMarkupAssembleType",
+                        "type": "select",
+                        "label": "Enter/Assemble the Reply Markup Field",
+                        "validate": {
+                            "enum": [
+                                "reply_markup_enter",
+                                "reply_markup_assemble"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "replyMarkup",
+                        "type": "text",
+                        "label": "Reply Markup"
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
