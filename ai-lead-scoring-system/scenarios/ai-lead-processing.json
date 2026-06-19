@@ -45,7 +45,7 @@
             "module": "openai-gpt-3:CreateCompletion",
             "version": 1,
             "parameters": {
-                "__IMTCONN__": 4367536
+                "__IMTCONN__": 1234567
             },
             "mapper": {
                 "model": "gpt-3.5-turbo",
@@ -766,7 +766,7 @@
             "module": "airtable:ActionCreateRecord",
             "version": 3,
             "parameters": {
-                "__IMTCONN__": 4367930
+                "__IMTCONN__": 1234567
             },
             "mapper": {
                 "base": "appwrITdGKcVphpfh",
@@ -1302,7 +1302,7 @@
                                 "authenticationType": "noAuth"
                             },
                             "mapper": {
-                                "url": "https://hooks.slack.com/services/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",
+                                "url": "https://hooks.slack.com/services/REPLACE_ME",
                                 "method": "post",
                                 "headers": [
                                     {
@@ -1613,7 +1613,7 @@
                             "module": "resend:sendAnEmail",
                             "version": 1,
                             "parameters": {
-                                "__IMTCONN__": 4369868
+                                "__IMTCONN__": 1234567
                             },
                             "filter": {
                                 "name": "Warm Leads",
